@@ -1,0 +1,37 @@
+name: CI/CD Deploy
+
+# ทำงานเมื่อ push ไป branch cicd
+on:
+  push:
+    branches:
+      - cicd
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1️⃣ ดึงโค้ดจาก repo
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      # 2️⃣ ติดตั้ง Node.js
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '20'
+
+      # 3️⃣ ติดตั้ง dependencies
+      - name: Install dependencies
+        run: npm install
+
+      # 4️⃣ Build โปรเจกต์ Quasar
+      - name: Build Quasar project
+        run: npx quasar build
+
+      # 5️⃣ Deploy ขึ้น GitHub Pages
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: dist/spa # ปรับตามโฟลเดอร์ build ของ Quasar
