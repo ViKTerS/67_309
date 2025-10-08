@@ -11,27 +11,35 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # 1️⃣ ดึงโค้ดจาก repo
+      # 1️⃣ Checkout repository
       - name: Checkout code
         uses: actions/checkout@v3
 
-      # 2️⃣ ติดตั้ง Node.js
+      # 2️⃣ Setup Node.js
       - name: Setup Node.js
         uses: actions/setup-node@v3
         with:
           node-version: '20'
 
-      # 3️⃣ ติดตั้ง dependencies
+      # 3️⃣ Install dependencies
       - name: Install dependencies
         run: npm install
 
-      # 4️⃣ Build โปรเจกต์ Quasar
+      # 4️⃣ Build Quasar project
       - name: Build Quasar project
         run: npx quasar build
 
-      # 5️⃣ Deploy ขึ้น GitHub Pages
+      # 5️⃣ Setup Git user
+      - name: Setup Git user
+        run: |
+          git config --global user.name "GitHub Actions"
+          git config --global user.email "actions@github.com"
+
+      # 6️⃣ Deploy to GitHub Pages
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v3
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: dist/spa # ปรับตามโฟลเดอร์ build ของ Quasar
+          github_token: ${{ secrets.GITHUB_TOKEN }} # ใช้ token ของ Actions
+          publish_dir: dist/spa # โฟลเดอร์ build ของ Quasar
+          publish_branch: gh-pages # branch สำหรับ Pages
+          force_orphan: true # สร้าง branch ใหม่ถ้าไม่เจอ
