@@ -37,7 +37,9 @@ export default defineConfig((/* ctx */) => {
         node: 'node20',
       },
 
-      vueRouterMode: 'hash', // available values: 'hash', 'history'
+      htmlVariables: {
+        title: '67-309 Basic Form Project', // เปลี่ยนชื่อเป็น id-name-lastname ของคุณ
+      },
       // vueRouterBase,
       // vueDevtools,
       // vueOptionsAPI: false,
